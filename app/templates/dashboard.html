@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MicroLend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">ML</div>
+            <div>
+                <strong>MicroLend</strong>
+                <small>Lending Management Platform</small>
+            </div>
+        </div>
+
+        <div class="account">
+            <span>{{ username }}</span>
+            <span class="role">{{ role | capitalize }}</span>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button class="logout-button" type="submit">
+                    Sign Out
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="lab-notice">
+            LOCAL STAGING ENVIRONMENT |
+            All borrower and financial records are fictional.
+        </div>
+
+        <section class="welcome">
+            <p class="eyebrow">LENDING OPERATIONS</p>
+            <h1>Welcome, {{ username }}</h1>
+            <p class="muted">
+                View borrower profiles and loan information.
+            </p>
+        </section>
+
+        <section class="metrics">
+
+            <article class="metric-card">
+                <p>Visible Borrowers</p>
+                <h2>{{ borrowers | length }}</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Total Loan Amount</p>
+                <h2>
+                    {{ "{:,.0f}".format(
+                    borrowers | sum(attribute='amount')
+                    ) }}
+                </h2>
+                <small>Sample currency units</small>
+            </article>
+
+            <article class="metric-card">
+                <p>Outstanding Balance</p>
+                <h2>
+                    {{ "{:,.0f}".format(
+                    borrowers | sum(attribute='outstanding_balance')
+                    ) }}
+                </h2>
+                <small>Sample currency units</small>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Borrower and Loan Records</h2>
+
+            <p class="muted">
+                Records available to your current account.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Borrower</th>
+                            <th>Identity Reference</th>
+                            <th>Loan Amount</th>
+                            <th>Outstanding</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for borrower in borrowers %}
+                        <tr>
+                            <td>{{ borrower.id }}</td>
+                            <td>{{ borrower.full_name }}</td>
+                            <td>{{ borrower.identity_reference }}</td>
+                            <td>
+                                {{ "{:,.0f}".format(borrower.amount) }}
+                            </td>
+                            <td>
+                                {{ "{:,.0f}".format(
+                                borrower.outstanding_balance
+                                ) }}
+                            </td>
+                            <td>
+                                <span class="status">
+                                    {{ borrower.status | capitalize }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">No records available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>JSON API</h2>
+            <p class="muted">
+                Local endpoints for authorised assessment.
+            </p>
+
+            <div class="api-links">
+                <a href="{{ url_for('health') }}">Health Status</a>
+                <a href="{{ url_for('api_borrowers') }}">Borrower API</a>
+                <a href="{{ url_for('api_loans') }}">Loan API</a>
+            </div>
+        </section>
+
+        <footer>
+            MicroLend Security Assessment Laboratory |
+            Ahmad Sami | Ezitech 2026
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

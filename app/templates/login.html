@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | MicroLend</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <main class="login-card">
+
+        <div class="brand-icon">ML</div>
+
+        <h1>MicroLend</h1>
+        <p class="subtitle">Microfinance Lending Platform</p>
+
+        <div class="lab-notice">
+            Security Assessment Laboratory<br>
+            Fictional sample data only
+        </div>
+
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to access your account.</p>
+
+        {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <button type="submit">Sign In</button>
+
+        </form>
+
+        <footer>
+            Ezitech Cybersecurity Capstone<br>
+            Ahmad Sami | Case Study CS-501
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

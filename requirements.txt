@@ -1,0 +1,3 @@
+Flask>=3.1,<4
+Faker>=30,<50
+gunicorn>=23,<24
