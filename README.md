@@ -15,7 +15,9 @@ The project is based on Ezitech industry case study CS-501 and provides a contro
 
 - **Author:** Ahmad Sami
 - **Client:** Ezitech
-- **Project period:** 26 December 2026 to 18 January 2027
+- **Official project period:** 26 December 2026 to 18 January 2027
+- **Authorised assessment period:** 27 December 2026 to 18 January 2027
+- **Functional verification date:** 28 December 2026
 - **Environment:** Local Docker staging laboratory
 
 ## 2. Sample Data and Ethical Statement
