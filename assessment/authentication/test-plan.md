@@ -1,0 +1,99 @@
+# MicroLend Authentication and Session Test Plan
+
+## 1. Assessment Details
+
+- Assessor: Ahmad Sami
+- Prepared: 29 December 2026
+- Task: Authentication and session handling review
+- Target: http://lending.test:8080
+- Environment: Authorised local Docker staging
+- Baseline commit: 3ec582c
+- Data: Generated fictional sample data only
+
+## 2. Objective
+
+Evaluate authentication and session handling controls,
+identify reproducible security weaknesses and recommend
+practical remediation based on demonstrated impact.
+
+## 3. Testing Scope
+
+Testing is restricted to the locally owned MicroLend
+staging application and its authorised resources.
+
+Refer to the signed authorisation:
+[Scope and Authorisation](../../governance/scope-and-authorisation.md)
+
+No external websites, production systems or real customer
+accounts will be tested.
+
+## 4. Test Cases
+
+| ID | Test area | Objective | Status |
+|---|---|---|---|
+| AUTH-T01 | Registration | Confirm feature availability and controls | Pending |
+| AUTH-T02 | Password reset | Confirm feature availability and controls | Pending |
+| AUTH-T03 | Login validation | Verify valid and invalid authentication behaviour | Pending |
+| AUTH-T04 | Rate limiting | Assess protection against repeated failed logins | Pending |
+| AUTH-T05 | Error handling | Review authentication error consistency | Pending |
+| AUTH-T06 | Cookie attributes | Review Secure, HttpOnly and SameSite settings | Pending |
+| AUTH-T07 | Session expiration | Assess session lifetime controls | Pending |
+| AUTH-T08 | Logout | Verify session termination | Pending |
+| AUTH-T09 | Token reuse | Assess invalidation of previously issued sessions | Pending |
+| AUTH-T10 | CSRF protection | Review authentication-related request protection | Pending |
+| AUTH-T11 | Password management | Review sample account credential handling | Pending |
+
+## 5. Evidence Requirements
+
+Each confirmed finding must include:
+
+- Unique finding identifier.
+- Assessment date and affected endpoint.
+- Exact HTTP request and response, with secrets redacted.
+- Expected and observed behaviour.
+- Reproduction instructions.
+- Demonstrated attacker impact.
+- Severity with justification.
+- Recommended remediation.
+
+## 6. Severity Principles
+
+Severity will be based on demonstrated attacker gains,
+required prerequisites, affected information and realistic
+business impact.
+
+Missing controls will not automatically be classified
+as critical vulnerabilities.
+
+Unimplemented features will be documented as coverage
+limitations unless a security weakness is demonstrated.
+
+## 7. Evidence Safety
+
+Passwords, session cookies, secret keys and reusable
+authentication tokens must not be published.
+
+Only sanitised evidence will be committed to GitHub.
+
+## 8. Tools
+
+- Burp Suite Community Edition
+- curl
+- Browser developer tools
+- Git
+- Visual Studio Code
+
+## 9. Completion Criteria
+
+- At least four genuine, evidence-supported findings.
+- Reproducible request and response evidence.
+- Findings register with impact and suggested fixes.
+- Reproduction instructions accessible from the README.
+- All testing remains within the authorised staging copy.
+
+## 10. Current Status
+
+Preparation and preliminary source-code inspection
+completed on 29 December 2026.
+
+Security testing and finding validation are pending.
