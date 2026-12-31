@@ -18,8 +18,11 @@
 
 | Evidence ID | Test ID | Description | Request | Response | Date |
 |---|---|---|---|---|---|
+| AUTH-E01 | AUTH-T03 | Invalid credentials rejected | [Request](requests/AUTH-T03-invalid-login.txt) | [Response](responses/AUTH-T03-invalid-login.txt) | 31 December 2026 |
+| AUTH-E02 | AUTH-T05 | Unknown username rejected with consistent error message | [Request](requests/AUTH-T05-unknown-user.txt) | [Response](responses/AUTH-T05-unknown-user.txt) | 31 December 2026 |
 
-No vulnerability evidence has been collected yet.
+Authentication baseline evidence has been collected.
+No security vulnerabilities have been confirmed yet.
 
 ## Evidence Handling
 

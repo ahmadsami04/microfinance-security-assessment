@@ -31,11 +31,11 @@ accounts will be tested.
 
 | ID | Test area | Objective | Status |
 |---|---|---|---|
-| AUTH-T01 | Registration | Confirm feature availability and controls | Pending |
-| AUTH-T02 | Password reset | Confirm feature availability and controls | Pending |
-| AUTH-T03 | Login validation | Verify valid and invalid authentication behaviour | Pending |
+| AUTH-T01 | Registration | Confirm feature availability and controls | Not implemented |
+| AUTH-T02 | Password reset | Confirm feature availability and controls | Not implemented |
+| AUTH-T03 | Login validation | Verify valid and invalid authentication behaviour | Passed - valid credentials accepted and invalid credentials rejected |
 | AUTH-T04 | Rate limiting | Assess protection against repeated failed logins | Pending |
-| AUTH-T05 | Error handling | Review authentication error consistency | Pending |
+| AUTH-T05 | Error handling | Review authentication error consistency | Visible error consistency passed |
 | AUTH-T06 | Cookie attributes | Review Secure, HttpOnly and SameSite settings | Pending |
 | AUTH-T07 | Session expiration | Assess session lifetime controls | Pending |
 | AUTH-T08 | Logout | Verify session termination | Pending |
@@ -97,3 +97,21 @@ Preparation and preliminary source-code inspection
 completed on 29 December 2026.
 
 Security testing and finding validation are pending.
+
+## 11. Day 2 Authentication Review Results
+
+Date: 31 December 2026
+
+- AUTH-T01: Registration not implemented.
+- AUTH-T02: Password reset not implemented.
+- AUTH-T03: Valid and invalid login behaviour verified.
+- AUTH-T05: Generic error messages are consistent.
+
+Successful authentication returned HTTP 302, followed
+by HTTP 200 for the authenticated dashboard.
+
+Response timing, rate limiting, cookie security,
+session expiration and token invalidation remain
+subject to further assessment.
+
+No security vulnerabilities have been confirmed yet.

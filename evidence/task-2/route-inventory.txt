@@ -1,0 +1,11 @@
+Endpoint             Methods    Rule
+-------------------  ---------  --------------------------------
+api_borrower_detail  GET        /api/borrowers/<int:borrower_id>
+api_borrowers        GET        /api/borrowers
+api_loans            GET        /api/loans
+dashboard            GET        /dashboard
+health               GET        /api/health
+index                GET        /
+login                GET, POST  /login
+logout               POST       /logout
+static               GET        /static/<path:filename>

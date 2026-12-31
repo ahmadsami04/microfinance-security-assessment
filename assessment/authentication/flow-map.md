@@ -90,3 +90,28 @@ confirmed security findings.
 
 Burp Proxy connectivity and local target scope were
 verified on 29 December 2026.
+
+## 10. Authentication Coverage Verification
+
+Verification date: 31 December 2026
+
+The running Flask application's route inventory was
+inspected using the Flask CLI. Application source code
+and HTML templates were also reviewed for registration
+and password reset functionality.
+
+Results:
+
+- Login: Implemented (GET and POST).
+- Logout: Implemented (POST).
+- Registration: Not implemented.
+- Password reset: Not implemented.
+
+Registration and password reset cannot be functionally
+assessed in the current staging implementation.
+
+These are coverage limitations, not confirmed security
+vulnerabilities.
+
+Evidence:
+[Route Inventory](../../evidence/task-2/route-inventory.txt)
