@@ -34,10 +34,10 @@ accounts will be tested.
 | AUTH-T01 | Registration | Confirm feature availability and controls | Not implemented |
 | AUTH-T02 | Password reset | Confirm feature availability and controls | Not implemented |
 | AUTH-T03 | Login validation | Verify valid and invalid authentication behaviour | Passed - valid credentials accepted and invalid credentials rejected |
-| AUTH-T04 | Rate limiting | Assess protection against repeated failed logins | Pending |
+| AUTH-T04 | Rate limiting | Assess protection against repeated failed logins | Finding recorded - AUTH-F01 |
 | AUTH-T05 | Error handling | Review authentication error consistency | Visible error consistency passed |
-| AUTH-T06 | Cookie attributes | Review Secure, HttpOnly and SameSite settings | Pending |
-| AUTH-T07 | Session expiration | Assess session lifetime controls | Pending |
+| AUTH-T06 | Cookie attributes | Review Secure, HttpOnly and SameSite settings | Completed - Secure absent; deployment hardening observation |
+| AUTH-T07 | Session expiration | Assess session lifetime controls | Configuration reviewed; actual expiration threshold unverified |
 | AUTH-T08 | Logout | Verify session termination | Pending |
 | AUTH-T09 | Token reuse | Assess invalidation of previously issued sessions | Pending |
 | AUTH-T10 | CSRF protection | Review authentication-related request protection | Pending |
@@ -115,3 +115,23 @@ session expiration and token invalidation remain
 subject to further assessment.
 
 No security vulnerabilities have been confirmed yet.
+
+## 12. Day 3 Authentication Review Results
+
+Date: 1 January 2027
+
+- AUTH-T04: Five failed login attempts completed.
+- No visible rate limiting or lockout was observed.
+- Source-code and HTTP evidence collected.
+- Finding AUTH-F01 recorded with provisional Medium severity.
+- Response delays and higher thresholds were not tested.
+- AUTH-T06: HttpOnly and SameSite=Lax verified.
+- Secure attribute absent in the HTTP-only local laboratory.
+- HTTPS and Secure cookies recommended for production.
+- Sanitised HTTP evidence preserved as AUTH-E04.
+- AUTH-T07: Flask default session lifetime of 31 days verified.
+- No application-specific idle timeout observed.
+- Subsequent authenticated dashboard access returned HTTP 200.
+- Configuration, source-code and sanitised HTTP evidence preserved.
+- Explicit idle and absolute session timeouts recommended.
+- Actual expiration threshold remains unverified.

@@ -1,0 +1,3 @@
+Session lifetime: 31 days, 0:00:00
+Refresh each request: True
+Session interface: SecureCookieSessionInterface

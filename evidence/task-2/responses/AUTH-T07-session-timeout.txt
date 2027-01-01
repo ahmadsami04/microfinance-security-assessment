@@ -1,0 +1,151 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Fri, 01 Jan 2027 13:15:05 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 3936
+Vary: Cookie
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MicroLend</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">ML</div>
+            <div>
+                <strong>MicroLend</strong>
+                <small>Lending Management Platform</small>
+            </div>
+        </div>
+
+        <div class="account">
+            <span>borrower001</span>
+            <span class="role">Borrower</span>
+
+            <form method="POST" action="/logout">
+                <button class="logout-button" type="submit">
+                    Sign Out
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="lab-notice">
+            LOCAL STAGING ENVIRONMENT |
+            All borrower and financial records are fictional.
+        </div>
+
+        <section class="welcome">
+            <p class="eyebrow">LENDING OPERATIONS</p>
+            <h1>Welcome, borrower001</h1>
+            <p class="muted">
+                View borrower profiles and loan information.
+            </p>
+        </section>
+
+        <section class="metrics">
+
+            <article class="metric-card">
+                <p>Visible Borrowers</p>
+                <h2>1</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Total Loan Amount</p>
+                <h2>
+                    46,000
+                </h2>
+                <small>Sample currency units</small>
+            </article>
+
+            <article class="metric-card">
+                <p>Outstanding Balance</p>
+                <h2>
+                    36,800
+                </h2>
+                <small>Sample currency units</small>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Borrower and Loan Records</h2>
+
+            <p class="muted">
+                Records available to your current account.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Borrower</th>
+                            <th>Identity Reference</th>
+                            <th>Loan Amount</th>
+                            <th>Outstanding</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        
+                        <tr>
+                            <td>1</td>
+                            <td>Lori Allen</td>
+                            <td>FAKE-ID-00001</td>
+                            <td>
+                                46,000
+                            </td>
+                            <td>
+                                36,800
+                            </td>
+                            <td>
+                                <span class="status">
+                                    Active
+                                </span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>JSON API</h2>
+            <p class="muted">
+                Local endpoints for authorised assessment.
+            </p>
+
+            <div class="api-links">
+                <a href="/api/health">Health Status</a>
+                <a href="/api/borrowers">Borrower API</a>
+                <a href="/api/loans">Loan API</a>
+            </div>
+        </section>
+
+        <footer>
+            MicroLend Security Assessment Laboratory |
+            Ahmad Sami | Ezitech 2026
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

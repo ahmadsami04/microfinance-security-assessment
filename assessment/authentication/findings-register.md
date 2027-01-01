@@ -22,7 +22,7 @@ No security findings have been confirmed at this stage.
 |---|---:|
 | Critical | 0 |
 | High | 0 |
-| Medium | 0 |
+| Medium | 1 |
 | Low | 0 |
 | Informational | 0 |
 
@@ -42,3 +42,51 @@ remain subject to confirmation.
 ## Evidence Index
 
 [Task 2 Evidence Index](../../evidence/task-2/evidence-index.md)
+
+## AUTH-F01: Insufficient Login Rate Limiting
+
+- Test ID: AUTH-T04
+- Date: 1 January 2027
+- Severity: Medium (provisional)
+- Classification: CWE-307
+- Status: Open
+- Affected endpoint: POST /login
+
+### Description
+
+The login function contains no observed rate limiting
+or failed-attempt tracking mechanism.
+
+Five consecutive unsuccessful login attempts returned
+HTTP 200 with identical response lengths and no visible
+lockout or throttling warning.
+
+### Impact
+
+An attacker could potentially perform repeated password
+guessing attempts, increasing the risk of account compromise.
+
+### Evidence
+
+- [Source review](../../evidence/task-2/login-source-review.txt)
+- [HTTP request](../../evidence/task-2/requests/AUTH-T04-rate-limiting.txt)
+- [HTTP response](../../evidence/task-2/responses/AUTH-T04-rate-limiting.txt)
+- [Burp screenshot](../../evidence/task-2/screenshots/AUTH-T04-rate-limiting.png)
+
+### Recommended Remediation
+
+Implement server-side rate limiting, progressive delays
+and failed-login monitoring.
+
+### Limitations
+
+Testing was limited to five unsuccessful attempts against
+a fictional account in the authorised local staging
+environment. Unlimited attempts were not demonstrated,
+and response delays were not measured.
+
+## Findings Summary Table
+
+| Finding ID | Finding | Severity | Evidence | Impact | Suggested Fix | Status |
+|---|---|---|---|---|---|---|
+| AUTH-F01 | Insufficient login rate limiting | Medium (provisional) | [Evidence](../../evidence/task-2/screenshots/AUTH-T04-rate-limiting.png) | Increased exposure to password guessing | Server-side rate limiting and progressive delays | Open |

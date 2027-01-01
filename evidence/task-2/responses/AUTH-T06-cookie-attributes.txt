@@ -1,0 +1,15 @@
+HTTP/1.1 302 FOUND
+Server: gunicorn
+Date: Fri, 01 Jan 2027 12:50:28 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 207
+Location: /dashboard
+Vary: Cookie
+Set-Cookie: session=[REDACTED]; HttpOnly; Path=/; SameSite=Lax
+
+<!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/dashboard">/dashboard</a>. If not, click the link.
