@@ -312,7 +312,44 @@ Current limitations:
 - The platform is a small simulated implementation, not a production lending system.
 - Comprehensive security testing and remediation are reserved for subsequent tasks.
 
-## 15. Project Roadmap
+## Task 2 - Authentication and Session Handling Review
+
+The authentication and session security assessment was
+conducted exclusively against the authorised MicroLend
+local staging environment using fictional sample data.
+
+### Assessment Documentation
+
+- [Authentication flow map](assessment/authentication/flow-map.md)
+- [Authentication test plan](assessment/authentication/test-plan.md)
+- [Findings register](assessment/authentication/findings-register.md)
+- [Evidence index](evidence/task-2/evidence-index.md)
+
+### Assessment Summary
+
+- Login validation and generic error handling verified.
+- Login rate limiting concern documented.
+- Session cookie configuration reviewed.
+- Session lifetime controls assessed.
+- Normal logout behaviour verified.
+- CSRF protection reviewed.
+- Password hashing identified.
+
+### Limitations
+
+Actual session expiration thresholds, server-side session
+revocation and CSRF exploitability remain unverified.
+
+Recommendations include appropriate session timeouts,
+login rate limiting, HTTPS enforcement and framework-
+supported CSRF protection.
+
+No external or production systems were assessed.
+
+Task 2 assessment documentation is prepared, with final
+findings classification and submission review pending.
+
+## 16. Project Roadmap
 
 - [x] Task 1: Scope, authorisation and staging environment
 - [ ] Task 2: Authentication and session handling review
@@ -321,7 +358,7 @@ Current limitations:
 - [ ] Task 5: Prioritised remediation and repeatable checks
 - [ ] Task 6: Security review, handover and walkthrough
 
-## 16. Author
+## 17. Author
 
 **Ahmad Sami**
 

@@ -90,3 +90,37 @@ and response delays were not measured.
 | Finding ID | Finding | Severity | Evidence | Impact | Suggested Fix | Status |
 |---|---|---|---|---|---|---|
 | AUTH-F01 | Insufficient login rate limiting | Medium (provisional) | [Evidence](../../evidence/task-2/screenshots/AUTH-T04-rate-limiting.png) | Increased exposure to password guessing | Server-side rate limiting and progressive delays | Open |
+
+## Additional Security Observations
+
+### Session Timeout Controls
+
+The application uses Flask's default 31-day signed-cookie
+lifetime. No application-specific inactivity timeout was
+identified. Actual expiration behaviour remains unverified.
+
+Recommendation: Implement risk-appropriate idle and
+absolute session timeouts.
+
+### Secure Cookie Configuration
+
+HttpOnly and SameSite=Lax were verified. The Secure
+attribute is disabled in the HTTP-only local laboratory.
+
+Recommendation: Require HTTPS and Secure cookies in
+production environments.
+
+### CSRF Protection
+
+Explicit CSRF protection was not identified during
+source review. Runtime exploitability was not established.
+
+Recommendation: Implement framework-supported CSRF
+protection for state-changing requests.
+
+## Assessment Limitations
+
+Normal logout and password hashing are positive controls.
+Server-side session revocation remains unverified.
+All assessment activities were restricted to the authorised
+local staging environment using fictional data.

@@ -38,10 +38,10 @@ accounts will be tested.
 | AUTH-T05 | Error handling | Review authentication error consistency | Visible error consistency passed |
 | AUTH-T06 | Cookie attributes | Review Secure, HttpOnly and SameSite settings | Completed - Secure absent; deployment hardening observation |
 | AUTH-T07 | Session expiration | Assess session lifetime controls | Configuration reviewed; actual expiration threshold unverified |
-| AUTH-T08 | Logout | Verify session termination | Pending |
-| AUTH-T09 | Token reuse | Assess invalidation of previously issued sessions | Pending |
-| AUTH-T10 | CSRF protection | Review authentication-related request protection | Pending |
-| AUTH-T11 | Password management | Review sample account credential handling | Pending |
+| AUTH-T08 | Logout | Verify session termination | Pass - normal logout and dashboard access restriction verified |
+| AUTH-T09 | Token reuse | Assess invalidation of previously issued sessions | Not verified - server-side revocation recommended |
+| AUTH-T10 | CSRF protection | Review authentication-related request protection | Source reviewed - explicit CSRF protection not identified |
+| AUTH-T11 | Password management | Review sample account credential handling | Source reviewed - password hashing implemented |
 
 ## 5. Evidence Requirements
 
@@ -135,3 +135,23 @@ Date: 1 January 2027
 - Configuration, source-code and sanitised HTTP evidence preserved.
 - Explicit idle and absolute session timeouts recommended.
 - Actual expiration threshold remains unverified.
+
+## 13. Day 4 Authentication Review Results
+
+Date: 2 January 2027
+
+- AUTH-T08: Normal logout verified successfully.
+- Subsequent dashboard access redirected to login.
+- Source-code and screenshot evidence preserved.
+- Server-side session revocation remains unverified.
+- Recommendation: enforce server-side session invalidation
+  and appropriate session expiration controls.
+- AUTH-T10: Explicit CSRF protection was not identified
+  during source-code review.
+- SameSite=Lax provides partial protection.
+- Recommend framework-supported CSRF protection for
+  state-changing requests.
+- Runtime exploitability has not been established.
+- AUTH-T11: Password hashing identified during source review.
+- AUTH-T09: Server-side session revocation remains unverified.
+- Password hashing is an existing positive security control.

@@ -23,6 +23,7 @@
 | AUTH-E03 | AUTH-T04 | No visible throttling within five failed login attempts | [Request](requests/AUTH-T04-rate-limiting.txt) | [Response](responses/AUTH-T04-rate-limiting.txt) | 1 January 2027 |
 | AUTH-E04 | AUTH-T06 | HttpOnly and SameSite=Lax present; Secure absent | [Request](requests/AUTH-T06-cookie-attributes.txt) | [Response](responses/AUTH-T06-cookie-attributes.txt) | 1 January 2027 |
 | AUTH-E05 | AUTH-T07 | Session lifetime configuration reviewed; subsequent authenticated dashboard access returned HTTP 200 | [Request](requests/AUTH-T07-session-timeout.txt) | [Response](responses/AUTH-T07-session-timeout.txt) | 1 January 2027 |
+| AUTH-E06 | AUTH-T08 | Normal logout and subsequent login redirect verified | N/A | [Screenshot](screenshots/AUTH-T08-logout-verification.png) | 2 January 2027 |
 
 Authentication baseline evidence has been collected.
 One evidence-supported security finding has been recorded:
