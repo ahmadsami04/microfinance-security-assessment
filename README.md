@@ -39,6 +39,27 @@ environment and fictional accounts.
 6. Review the recommended security controls and
    verify them during the remediation phase.
 
+### Authentication Security Findings
+
+| Finding | Severity | Evidence | Impact | Suggested Fix |
+|---|---|---|---|---|
+| AUTH-F01: Insufficient login rate limiting | Medium | [AUTH-E03](evidence/task-2/evidence-index.md) | Increased password guessing risk | Rate limiting and progressive delays |
+| AUTH-F02: Insufficient session timeout controls | Medium | [AUTH-E05](evidence/task-2/evidence-index.md) | Prolonged session exposure | Idle and absolute session timeouts |
+| AUTH-F03: Missing Secure cookie attribute | Low | [AUTH-E04](evidence/task-2/evidence-index.md) | Production session confidentiality risk | HTTPS and Secure cookies |
+| AUTH-F04: Insufficient CSRF protection | Low | [AUTH-E07](evidence/task-2/evidence-index.md) | Unintended logout | Framework-supported CSRF protection |
+
+All severity ratings are provisional.
+
+### Developer Verification Results
+
+- AUTH-F01: Five failed login attempts returned HTTP 200 without visible throttling.
+- AUTH-F02: Runtime configuration reported a 31-day session lifetime. Actual expiration threshold remains unverified.
+- AUTH-F03: Login response contained HttpOnly and SameSite=Lax but lacked the Secure attribute. Local HTTP is intentional.
+- AUTH-F04: Laboratory assessment returned HTTP 302, redirected to login and instructed the browser to delete the session cookie.
+
+Sanitised HTTP evidence and supporting screenshots
+are available in evidence/task-2/.
+
 ### Assessment Documents
 
 - [Authentication Test Plan](assessment/authentication/test-plan.md)
