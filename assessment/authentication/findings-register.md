@@ -14,18 +14,18 @@
 | Finding ID | Finding | Severity | Evidence | Attacker impact | Suggested fix | Status |
 |---|---|---|---|---|---|---|
 
-Three security findings have been recorded with
+Four security findings have been recorded with
 supporting evidence and documented limitations.
-CSRF runtime validation remains outstanding.
+Severity classifications remain provisional.
 
 | Severity | Recorded findings |
 |---|---:|
 | Critical | 0 |
 | High | 0 |
 | Medium | 2 |
-| Low | 1 |
+| Low | 2 |
 | Informational | 0 |
-| Total | 3 |
+| Total | 4 |
 
 Severity classifications remain provisional and account
 for the limitations of the local staging environment.
@@ -96,6 +96,7 @@ and response delays were not measured.
 | AUTH-F01 | Insufficient login rate limiting | Medium (provisional) | [Evidence](../../evidence/task-2/screenshots/AUTH-T04-rate-limiting.png) | Increased exposure to password guessing | Server-side rate limiting and progressive delays | Open |
 | AUTH-F02 | Insufficient session timeout controls | Medium (provisional) | [AUTH-E05](../../evidence/task-2/evidence-index.md) | Increased exposure from prolonged sessions | Implement idle and absolute session timeouts | Open |
 | AUTH-F03 | Missing Secure cookie attribute | Low (deployment-dependent) | [AUTH-E04](../../evidence/task-2/evidence-index.md) | Session confidentiality risk in production | Enforce HTTPS and Secure cookies | Open |
+| AUTH-F04 | Insufficient CSRF protection | Low (provisional) | [AUTH-E07](../../evidence/task-2/evidence-index.md) | Unintended session termination | Implement framework-supported CSRF protection | Open |
 
 ## Additional Security Observations
 
@@ -166,3 +167,40 @@ Normal logout and password hashing are positive controls.
 Server-side session revocation remains unverified.
 All assessment activities were restricted to the authorised
 local staging environment using fictional data.
+
+## AUTH-F04: Insufficient CSRF Protection
+
+- Test ID: AUTH-T10
+- Evidence ID: AUTH-E07
+- Date: 2 January 2027
+- Severity: Low (provisional)
+- Classification: CWE-352
+- Status: Open
+
+### Description
+
+Explicit CSRF protection was not identified during
+source-code review. Runtime assessment produced a
+logout redirect and session cookie deletion.
+
+### Evidence
+
+[Evidence register](../../evidence/task-2/evidence-index.md)
+
+### Impact
+
+Unintended logout can disrupt an authenticated
+user's session.
+
+### Recommended Fix
+
+Implement framework-supported CSRF protection
+for all state-changing requests. Retain SameSite
+cookie protection as an additional security layer.
+
+### Limitations
+
+Testing was restricted to the authorised local
+staging environment. Server-side session revocation,
+financial data modification and account takeover
+were not demonstrated.

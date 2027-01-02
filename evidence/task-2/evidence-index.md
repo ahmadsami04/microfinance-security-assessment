@@ -24,10 +24,14 @@
 | AUTH-E04 | AUTH-T06 | HttpOnly and SameSite=Lax present; Secure absent | [Request](requests/AUTH-T06-cookie-attributes.txt) | [Response](responses/AUTH-T06-cookie-attributes.txt) | 1 January 2027 |
 | AUTH-E05 | AUTH-T07 | Session lifetime configuration reviewed; subsequent authenticated dashboard access returned HTTP 200 | [Request](requests/AUTH-T07-session-timeout.txt) | [Response](responses/AUTH-T07-session-timeout.txt) | 1 January 2027 |
 | AUTH-E06 | AUTH-T08 | Normal logout and subsequent login redirect verified | N/A | [Screenshot](screenshots/AUTH-T08-logout-verification.png) | 2 January 2027 |
+| AUTH-E07 | AUTH-T10 | Logout redirect and session cookie deletion observed | [Request](requests/AUTH-T10-csrf.txt) | [Response](responses/AUTH-T10-csrf.txt) | 2 January 2027 |
+
+Supporting screenshot: [AUTH-T10 Verification](screenshots/AUTH-T10-csrf-verification.png)
 
 Authentication baseline evidence has been collected.
-One evidence-supported security finding has been recorded:
-AUTH-F01. Severity remains provisional.
+Four security findings have been recorded with
+supporting evidence and documented limitations.
+Severity classifications remain provisional.
 
 ## Evidence Handling
 

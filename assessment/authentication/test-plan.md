@@ -36,11 +36,11 @@ accounts will be tested.
 | AUTH-T03 | Login validation | Verify valid and invalid authentication behaviour | Passed - valid credentials accepted and invalid credentials rejected |
 | AUTH-T04 | Rate limiting | Assess protection against repeated failed logins | Finding recorded - AUTH-F01 |
 | AUTH-T05 | Error handling | Review authentication error consistency | Visible error consistency passed |
-| AUTH-T06 | Cookie attributes | Review Secure, HttpOnly and SameSite settings | Completed - Secure absent; deployment hardening observation |
-| AUTH-T07 | Session expiration | Assess session lifetime controls | Configuration reviewed; actual expiration threshold unverified |
+| AUTH-T06 | Cookie attributes | Review Secure, HttpOnly and SameSite settings | Finding recorded - AUTH-F03 (deployment-dependent) |
+| AUTH-T07 | Session expiration | Assess session lifetime controls | Finding recorded - AUTH-F02; actual expiration threshold unverified |
 | AUTH-T08 | Logout | Verify session termination | Pass - normal logout and dashboard access restriction verified |
 | AUTH-T09 | Token reuse | Assess invalidation of previously issued sessions | Not verified - server-side revocation recommended |
-| AUTH-T10 | CSRF protection | Review authentication-related request protection | Source reviewed - explicit CSRF protection not identified |
+| AUTH-T10 | CSRF protection | Review authentication-related request protection | Finding recorded - AUTH-F04 (provisional) |
 | AUTH-T11 | Password management | Review sample account credential handling | Source reviewed - password hashing implemented |
 
 ## 5. Evidence Requirements
@@ -155,3 +155,38 @@ Date: 2 January 2027
 - AUTH-T11: Password hashing identified during source review.
 - AUTH-T09: Server-side session revocation remains unverified.
 - Password hashing is an existing positive security control.
+
+## 14. CSRF Runtime Validation
+
+Test ID: AUTH-T10
+Environment: Authorised local staging
+Expected result: Unintended state-changing requests rejected.
+
+Actual result: HTTP 302 redirect to the login page.
+The response instructed the browser to delete the
+session cookie using Max-Age=0.
+
+Evidence:
+- Sanitised HTTP request and response.
+- Screenshot of the resulting login page.
+
+Limitation: Server-side session revocation was
+not independently verified.
+
+Recommendation: Implement framework-supported
+CSRF protection for state-changing requests.
+
+Finding status: Runtime behaviour observed;
+Finding status: AUTH-F04 recorded with provisional
+Low severity.
+
+### Supervisor Clarification
+
+Date: 2 January 2027
+
+- SameSite=Lax provides partial CSRF protection.
+- Same-site and cross-site requests must be distinguished.
+- Validation must remain within the authorised laboratory.
+- Record the actual HTTP response and session outcome.
+- Do not classify CSRF as confirmed without runtime evidence.
+- Recommend explicit CSRF protection for state-changing requests.
