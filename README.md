@@ -20,6 +20,34 @@ The project is based on Ezitech industry case study CS-501 and provides a contro
 - **Functional verification date:** 28 December 2026
 - **Environment:** Local Docker staging laboratory
 
+## Task 2 - Assessment Verification Guide
+
+The assessment uses an authorised local Docker
+environment and fictional accounts.
+
+### Developer Review Steps
+
+1. Start the local staging environment using
+   `docker compose up -d`.
+2. Confirm application availability using the
+   `/api/health` endpoint.
+3. Review the authentication test plan.
+4. Review each finding, its expected and observed
+   behaviour, and its documented limitations.
+5. Compare the sanitised HTTP requests and responses
+   linked in the evidence index.
+6. Review the recommended security controls and
+   verify them during the remediation phase.
+
+### Assessment Documents
+
+- [Authentication Test Plan](assessment/authentication/test-plan.md)
+- [Four Security Findings](assessment/authentication/findings-register.md)
+- [HTTP Evidence Register](evidence/task-2/evidence-index.md)
+
+All four findings include documented impacts,
+recommended fixes and assessment limitations.
+
 ## 2. Sample Data and Ethical Statement
 
 **All data is generated sample data. No real person or system is involved.**
