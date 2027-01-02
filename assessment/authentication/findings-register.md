@@ -14,17 +14,21 @@
 | Finding ID | Finding | Severity | Evidence | Attacker impact | Suggested fix | Status |
 |---|---|---|---|---|---|---|
 
-No security findings have been confirmed at this stage.
+Three security findings have been recorded with
+supporting evidence and documented limitations.
+CSRF runtime validation remains outstanding.
 
-## Severity Distribution
-
-| Severity | Confirmed findings |
+| Severity | Recorded findings |
 |---|---:|
 | Critical | 0 |
 | High | 0 |
-| Medium | 1 |
-| Low | 0 |
+| Medium | 2 |
+| Low | 1 |
 | Informational | 0 |
+| Total | 3 |
+
+Severity classifications remain provisional and account
+for the limitations of the local staging environment.
 
 ## Assessment Principles
 
@@ -90,24 +94,62 @@ and response delays were not measured.
 | Finding ID | Finding | Severity | Evidence | Impact | Suggested Fix | Status |
 |---|---|---|---|---|---|---|
 | AUTH-F01 | Insufficient login rate limiting | Medium (provisional) | [Evidence](../../evidence/task-2/screenshots/AUTH-T04-rate-limiting.png) | Increased exposure to password guessing | Server-side rate limiting and progressive delays | Open |
+| AUTH-F02 | Insufficient session timeout controls | Medium (provisional) | [AUTH-E05](../../evidence/task-2/evidence-index.md) | Increased exposure from prolonged sessions | Implement idle and absolute session timeouts | Open |
+| AUTH-F03 | Missing Secure cookie attribute | Low (deployment-dependent) | [AUTH-E04](../../evidence/task-2/evidence-index.md) | Session confidentiality risk in production | Enforce HTTPS and Secure cookies | Open |
 
 ## Additional Security Observations
 
-### Session Timeout Controls
+### AUTH-F02: Insufficient Session Timeout Controls
 
-The application uses Flask's default 31-day signed-cookie
-lifetime. No application-specific inactivity timeout was
-identified. Actual expiration behaviour remains unverified.
+- Test ID: AUTH-T07
+- Severity: Medium (provisional)
+- Status: Open
 
-Recommendation: Implement risk-appropriate idle and
-absolute session timeouts.
+#### Evidence
 
-### Secure Cookie Configuration
+- [Evidence index](../../evidence/task-2/evidence-index.md)
 
-HttpOnly and SameSite=Lax were verified. The Secure
-attribute is disabled in the HTTP-only local laboratory.
+The configured Flask session lifetime is 31 days.
+No application-specific inactivity timeout was identified.
+Subsequent authenticated dashboard access returned HTTP 200.
 
-Recommendation: Require HTTPS and Secure cookies in
+#### Impact
+
+An excessively long session validity period increases
+the potential exposure associated with compromised sessions.
+
+#### Recommended Fix
+
+Implement risk-appropriate idle and absolute session
+timeouts and server-side session invalidation.
+
+#### Limitation
+
+The actual 31-day expiration period was not experimentally
+verified.
+
+### AUTH-F03: Missing Secure Cookie Attribute
+
+- Test ID: AUTH-T06
+- Severity: Low (deployment-dependent)
+- Status: Open
+
+#### Evidence
+
+- [Evidence index](../../evidence/task-2/evidence-index.md)
+
+The captured login response confirms that HttpOnly and
+SameSite=Lax are present, while Secure is absent.
+
+#### Impact
+
+Without the Secure attribute, session cookies are not
+restricted to HTTPS transmission. This is a production
+deployment concern; the local laboratory uses HTTP by design.
+
+#### Recommended Fix
+
+Require HTTPS and enable Secure session cookies in
 production environments.
 
 ### CSRF Protection
